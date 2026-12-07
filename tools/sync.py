@@ -19,7 +19,7 @@ def slugify(title):
 # ---- 讀入全部課程，先建 檔名 -> slug 對照供 wikilink 解析 ----
 lessons = []
 for fn in sorted(os.listdir(VAULT)):
-    if not fn.endswith(".md"):
+    if not fn.endswith(".md") or fn == "README.md":
         continue
     txt = open(os.path.join(VAULT, fn), encoding="utf-8").read()
     m = re.match(r"^---\n(.*?)\n---\n", txt, re.S)
