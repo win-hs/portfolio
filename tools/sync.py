@@ -5,7 +5,7 @@
 """
 import os, re, sys, shutil, yaml
 
-VAULT = r"E:\8_Obsidian\Obsidian\QGIS課程"
+VAULT = r"E:\8_Obsidian\Obsidian\屏科大QGIS課程"
 ATT   = os.path.join(VAULT, "attachments")
 REPO  = r"E:\9_ClaudeSpace\github.io\Portfolio"
 OUT   = os.path.join(REPO, "_lessons")
@@ -28,6 +28,10 @@ for fn in sorted(os.listdir(VAULT)):
     fm = yaml.safe_load(m.group(1))
     lessons.append(dict(stem=os.path.splitext(fn)[0], fm=fm,
                         body=txt[m.end():], slug=slugify(fm["title"])))
+
+# front matter 寫 hidden: true 的課程不產出，等於整篇從網站上拿掉
+hidden = [l["stem"] for l in lessons if l["fm"].get("hidden")]
+lessons = [l for l in lessons if not l["fm"].get("hidden")]
 
 by_stem = {l["stem"]: l for l in lessons}
 dupes = [s for s in {l["slug"] for l in lessons} if [x["slug"] for x in lessons].count(s) > 1]
@@ -102,6 +106,7 @@ for les in lessons:
     open(os.path.join(OUT, les["slug"] + ".md"), "w", encoding="utf-8", newline="\n").write(txt)
 
 print("lessons  :", len(lessons))
+print("已隱藏   :", hidden or "無")
 print("images   :", stats["imgs"])
 print("details  :", stats["details"], "(摺疊區塊)")
 print("callouts :", stats["callouts"])
