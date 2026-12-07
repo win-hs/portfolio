@@ -1,0 +1,7 @@
+---
+permalink: /qgis/search.json
+layout: null
+---
+{% assign sep = "" %}[{% for u in site.data.units %}{% assign items = site.lessons | where: "unit", u.key | sort: "order" %}{% for l in items %}{{ sep }}
+{"t":{{ l.title | jsonify }},"d":{{ l.desc | jsonify }},"u":{{ l.url | prepend: site.baseurl | jsonify }},"k":{{ u.name | jsonify }},"n":{% if u.ordered %}{{ l.order }}{% else %}0{% endif %},"x":{{ l.content | strip_html | normalize_whitespace | jsonify }}}{% assign sep = "," %}{% endfor %}{% endfor %}
+]

@@ -1,50 +1,21 @@
 ---
-layout: default
+layout: course
 title: QGIS 課程平台
 permalink: /qgis/
 body_class: page-course
 seo_title: QGIS 課程平台｜Field-Box
 desc: 屏東科技大學野生動物保育研究所的 QGIS 課程平台。21 篇圖解教學，從安裝設定到出圖排版，另附課程簡報、練習資料與常見問題。
 ---
+{% assign intro = site.lessons | where: "title", "上課前須知" | first %}
+<div class="notice">第一次上課？先看 <a href="{{ site.baseurl }}{{ intro.url }}">上課前須知</a> 把環境裝好，可以省下課堂上一半的時間。</div>
 
-<div class="pagehead">
-  <div class="wrap">
-    <h1>QGIS 課程平台</h1>
-  </div>
-</div>
-
-<section>
-  <div class="wrap">
-    <div class="course-grid">
-      {% for col in (1..2) %}
-      <div>
-        {% for unit in site.data.units %}{% if unit.column == col %}
-        {% assign items = site.lessons | where: "unit", unit.key | sort: "order" %}
-        <div class="unit">
-          <h2>{{ unit.name }}</h2>
-          {% if unit.ordered %}
-          <ol class="lessons">
-            {% for l in items %}
-            <li><a href="{{ site.baseurl }}{{ l.url }}">{{ l.title }}</a></li>
-            {% endfor %}
-          </ol>
-          {% else %}
-          <ul class="lessons">
-            {% for l in items %}
-            <li><a href="{{ site.baseurl }}{{ l.url }}">{{ l.title }}</a></li>
-            {% endfor %}
-          </ul>
-          {% endif %}
-        </div>
-        {% endif %}{% endfor %}
-
-        {% if col == 2 %}
-        <div class="callout">
-          第一次上課？先看「上課前須知」把環境裝好，可以省下課堂上一半的時間。
-        </div>
-        {% endif %}
-      </div>
-      {% endfor %}
-    </div>
-  </div>
+{% for u in site.data.units %}
+{% assign items = site.lessons | where: "unit", u.key | sort: "order" %}
+{% assign icon = u.key %}
+<section class="panel" data-unit="{{ u.key }}" data-name="{{ u.name }}" data-count="{{ items.size }}">
+  <div class="panel-head"><h2>{% include unit-icon.html %}{{ u.name }}</h2><span class="more">{{ items.size }} 篇</span></div>
+  {% for l in items %}
+  <a class="row" href="{{ site.baseurl }}{{ l.url }}">{% if u.ordered %}<span class="num">{{ l.order }}</span>{% else %}<span class="num plain">{% include doc-icon.html %}</span>{% endif %}<span class="txt"><b>{{ l.title }}</b><small>{{ l.desc }}</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  {% endfor %}
 </section>
+{% endfor %}

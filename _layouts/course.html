@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{% assign cur = nil %}{% if page.unit %}{% assign cur = site.data.units | where: "key", page.unit | first %}{% endif %}
+<div class="mbar">
+  <button type="button" class="mbar-btn" aria-controls="course-side" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>分類</button>
+  <span class="mbar-where">{% if cur %}{{ cur.name }}{% else %}全部內容{% endif %}</span>
+</div>
+
+<div class="course-shell">
+  <aside class="course-side" id="course-side">
+    {% include course-nav.html %}
+  </aside>
+  <div class="scrim"></div>
+
+  <main class="course-main" data-search="{{ site.baseurl }}/qgis/search.json">
+    <div class="main-top">
+      <div class="ttl">
+        {% if cur %}
+        <nav class="crumb"><a href="{{ site.baseurl }}/qgis/">QGIS 課程</a><span>/</span><a href="{{ site.baseurl }}/qgis/#{{ cur.key }}">{{ cur.name }}</a></nav>
+        {% else %}
+        <h1 id="course-h1">{{ page.title }}</h1>
+        <p id="course-sub">{{ page.desc }}</p>
+        {% endif %}
+      </div>
+      <div class="search" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="course-q" placeholder="搜尋課程" aria-label="搜尋課程" autocomplete="off">
+        <button type="button" class="clr" aria-label="清除搜尋">×</button>
+      </div>
+    </div>
+    <div id="course-content">
+{{ content }}
+    </div>
+    <div id="search-results" hidden></div>
+  </main>
+</div>
+<script src="{{ site.baseurl }}/assets/js/course.js" defer></script>

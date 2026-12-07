@@ -1,0 +1,17 @@
+<div class="drawer-head"><span>分類</span><button type="button" class="drawer-x" aria-label="關閉分類">×</button></div>
+<nav class="side-card" aria-label="分類">
+  <div class="side-head">分類</div>
+  {% assign icon = "all" %}
+  <a class="side-item all{% unless page.unit %} on{% endunless %}" href="{{ site.baseurl }}/qgis/" data-unit="all">{% include unit-icon.html %}<span class="nm">全部內容</span><span class="cnt">{{ site.lessons.size }}</span></a>
+  {% for u in site.data.units %}
+  {% assign items = site.lessons | where: "unit", u.key | sort: "order" %}
+  {% assign icon = u.key %}
+  <div class="unit{% if page.unit == u.key %} open{% endif %}" data-unit="{{ u.key }}">
+    <a class="side-item{% if page.unit == u.key %} on{% endif %}" href="{{ site.baseurl }}/qgis/#{{ u.key }}">{% include unit-icon.html %}<span class="nm">{{ u.name }}</span><span class="cnt">{{ items.size }}</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    <ol class="sub">
+      {% for l in items %}<li><a href="{{ site.baseurl }}{{ l.url }}"{% if l.url == page.url %} class="cur" aria-current="page"{% endif %}>{% if u.ordered %}<span class="dot">{{ l.order }}</span>{% else %}<span class="dot plain"></span>{% endif %}<span>{{ l.title }}</span></a></li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endfor %}
+</nav>
