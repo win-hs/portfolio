@@ -31,6 +31,11 @@
 
 <div class="topbar">
   <div class="wrap">
+    {% if page.body_class == "page-course" %}
+    <a class="brand" href="{{ site.baseurl }}/qgis/"><img src="{{ site.baseurl }}/assets/img/logo-96.png" alt="" width="40" height="40"><span class="t"><span>屏科大野保所</span><span>QGIS課程平台</span></span></a>
+    {% else %}
+    <a class="brand" href="{{ site.baseurl }}/field-box/"><img src="{{ site.baseurl }}/assets/img/logo-96.png" alt="" width="40" height="40"><span class="t"><span>Field-Box</span> <span>野外調查工具箱</span></span></a>
+    {% endif %}
     <nav class="topnav">
       <a href="{{ site.baseurl }}/field-box/">Field-Box</a>
       <a href="{{ site.baseurl }}/qgis/">QGIS 課程</a>
