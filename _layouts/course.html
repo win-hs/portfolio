@@ -14,19 +14,13 @@ layout: default
   <div class="scrim"></div>
 
   <main class="course-main" data-search="{{ site.baseurl }}/qgis/search.json">
-    <div class="main-top">
+    <div class="main-top{% unless cur %} idx{% endunless %}">
       <div class="ttl">
         {% if cur %}
         <nav class="crumb"><a href="{{ site.baseurl }}/qgis/">QGIS 課程</a><span>/</span><a href="{{ site.baseurl }}/qgis/#{{ cur.key }}">{{ cur.name }}</a></nav>
         {% else %}
-        <h1 id="course-h1">{{ page.title }}</h1>
-        <p id="course-sub">{{ page.desc }}</p>
+        <h1 class="sr-only">屏科大野保所QGIS課程平台</h1>
         {% endif %}
-      </div>
-      <div class="search" hidden>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" id="course-q" placeholder="搜尋課程" aria-label="搜尋課程" autocomplete="off">
-        <button type="button" class="clr" aria-label="清除搜尋">×</button>
       </div>
     </div>
     <div id="course-content">

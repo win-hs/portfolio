@@ -20,21 +20,14 @@
 
   /* ---------- 課程首頁：#分類 只顯示那一類 ---------- */
   var panels = Array.prototype.slice.call(document.querySelectorAll('.panel[data-unit]'));
-  var h1 = document.getElementById('course-h1');
-  var sub = document.getElementById('course-sub');
   var notice = document.querySelector('.notice');
-  var h1Text = h1 ? h1.textContent : '';
-  var subText = sub ? sub.textContent : '';
 
   function applyUnit() {
     if (!panels.length) return;
     var key = decodeURIComponent(location.hash.slice(1));
     var hit = panels.filter(function (p) { return p.dataset.unit === key; })[0];
     panels.forEach(function (p) { p.hidden = !!hit && p !== hit; });
-    main.classList.toggle('solo', !!hit);
     if (notice) notice.hidden = !!hit;
-    h1.textContent = hit ? hit.dataset.name : h1Text;
-    sub.textContent = hit ? '共 ' + hit.dataset.count + ' 篇' : subText;
     where.textContent = hit ? hit.dataset.name : '全部內容';
     side.querySelector('.side-item.all').classList.toggle('on', !hit);
     Array.prototype.forEach.call(side.querySelectorAll('.unit'), function (u) {
@@ -50,7 +43,7 @@
   }
 
   /* ---------- 搜尋：課名、簡介、內文 ---------- */
-  var box = main.querySelector('.search');
+  var box = side.querySelector('.search');
   var input = document.getElementById('course-q');
   var clr = box.querySelector('.clr');
   var content = document.getElementById('course-content');
@@ -122,6 +115,7 @@
   input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 120); });
   input.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && input.value) { e.stopPropagation(); input.value = ''; run(); }
+    if (e.key === 'Enter') { e.preventDefault(); clearTimeout(timer); run(); setNav(false); input.blur(); }   // 手機：按搜尋收起抽屜看結果
   });
   clr.addEventListener('click', function () { input.value = ''; run(); input.focus(); });
 })();
