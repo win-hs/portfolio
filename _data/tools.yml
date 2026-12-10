@@ -27,3 +27,9 @@
   zh: 照片地圖標記
   desc: 讀取照片內的 GPS 資訊，把拍攝地點標到地圖上。
   url: /mappin/
+
+- logo: marked-it.png
+  name: Marked-it!
+  zh: 照片影片標記
+  desc: 幫自動相機照片和影片加上時間、文字、箭頭、馬賽克和自己的 Logo。
+  url: /marked-it/
