@@ -2,8 +2,8 @@
 layout: default
 body_class: page-home
 permalink: /field-box/
-seo_title: Field-Box 田野調查小工具
-desc: 座標轉換、無線電追蹤定位、照片點位標記，五個在瀏覽器裡就能跑的野外調查小工具。免安裝、免註冊，資料只會留在自己的電腦或手機上。
+seo_title: Field-Box 野外調查工具箱
+desc: 座標轉換、無線電追蹤定位、照片點位標記，六個在瀏覽器裡就能跑的野外調查小工具。免安裝、免註冊，資料只會留在自己的電腦或手機上。
 ---
 
 <section id="tools">
@@ -12,7 +12,7 @@ desc: 座標轉換、無線電追蹤定位、照片點位標記，五個在瀏�
     <div class="tools">
       {% for tool in site.data.tools %}
       <a class="tool" href="{{ tool.url }}">
-        <img class="logo" src="{{ site.baseurl }}/assets/img/logos/{{ tool.logo }}" alt="" width="56" height="56">
+        <img class="logo" src="{{ site.baseurl }}/assets/img/logos/{{ tool.logo }}" alt="{{ tool.name }}" width="56" height="56">
         <h2>{{ tool.name }}：{{ tool.zh }}</h2>
         <p>{{ tool.desc }}</p>
         <span class="go">開啟</span>
