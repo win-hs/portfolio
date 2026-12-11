@@ -36,7 +36,7 @@ a{color:inherit}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-size:18px;font-weight:700;letter-spacing:.02em;line-height:1.25;white-space:nowrap}
 .brand img{display:block;width:40px;height:40px;flex:none}
 .topnav{margin-left:auto;display:flex;gap:26px;flex:none}
-.topnav a{text-decoration:none;color:var(--moss);font-size:15px;padding-bottom:2px;border-bottom:2px solid transparent}
+.topnav a{text-decoration:none;color:var(--ink);font-size:18px;font-weight:700;letter-spacing:.02em;padding-bottom:2px;border-bottom:2px solid transparent}
 .topnav a:hover,.topnav a:focus-visible{border-bottom-color:var(--tape)}
 
 /* ---------- section frame ---------- */
@@ -227,6 +227,6 @@ footer a{color:var(--moss)}
   .brand .t span{display:block}
   .brand img{width:34px;height:34px}
   .topnav{gap:14px}
-  .topnav a{font-size:13.5px;white-space:nowrap}
+  .topnav a{font-size:14px;white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
