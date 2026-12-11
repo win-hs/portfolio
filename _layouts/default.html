@@ -23,6 +23,16 @@
 <meta property="og:url" content="{{ site.url }}{{ site.baseurl }}{{ page.url | uri_escape }}">
 <meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Field-Box 野外調查工具箱",
+  "url": "{{ site.url }}{{ site.baseurl }}/field-box/",
+  "description": "{{ page.desc }}",
+  "inLanguage": "zh-Hant"
+}
+</script>
 <link rel="icon" href="{{ site.baseurl }}/assets/img/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="{{ site.baseurl }}/assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/style.css?v={{ site.time | date: "%s" }}">
