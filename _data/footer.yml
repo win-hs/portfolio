@@ -1,6 +1,5 @@
 page-home:
-  title: 關於 Field-Box
-  text: "Field-Box是純網頁工具，免安裝與下載，所有資料只會留在自己的電腦或手機上。"
+  note: 'No copyright — share and use it as you like. Found a bug, or wish for a new feature? Leave me a message: <a href="mailto:hs-win@muse.ai">hs-win@muse.ai</a>'
 
 page-course:
   title: 關於QGIS課程平台

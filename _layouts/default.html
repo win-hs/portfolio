@@ -58,11 +58,15 @@
 {% assign f = site.data.footer[page.body_class] %}
 <footer>
   <div class="wrap">
-    <strong>{{ f.title }}</strong>
-    <p class="about-text">{{ f.text }}</p>
+    {% if f.note %}
+    <p class="about-text">{{ f.note }}</p>
+    {% else %}
+    {% if f.title %}<strong>{{ f.title }}</strong>{% endif %}
+    {% if f.text %}<p class="about-text">{{ f.text }}</p>{% endif %}
     <p class="about-contact">
       使用上遇到Bug或其他問題可直接寄信給我：<a href="mailto:hs-win@muse.ai">hs-win@muse.ai</a>
     </p>
+    {% endif %}
   </div>
 </footer>
 
