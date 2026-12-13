@@ -271,3 +271,9 @@ footer a{color:var(--moss)}
 .contact-drawer-head strong{font-size:17px}
 .contact-close{width:32px;height:32px;border:1px solid var(--rule);border-radius:999px;background:#FFFFFF;font-size:18px;line-height:1;cursor:pointer;color:var(--ink)}
 .contact-drawer form{margin:0;border:0;padding:0}
+
+/* ---------- contact drawer font + Field-Box button ---------- */
+.contact-drawer,.contact-drawer button,.contact-drawer input,.contact-drawer select,.contact-drawer textarea{font-family:inherit}
+.contact-open-btn{display:inline-block;margin-top:4px;padding:10px 22px;border:1px solid var(--moss);border-radius:999px;
+  background:var(--moss);color:#FFFFFF;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.contact-open-btn:hover{opacity:.88}
