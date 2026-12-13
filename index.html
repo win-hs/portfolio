@@ -6,6 +6,22 @@ seo_title: Field-Box 野外調查工具箱
 desc: 座標轉換、無線電追蹤定位、照片點位標記，六個在瀏覽器裡就能跑的野外調查小工具。免安裝、免註冊，資料只會留在自己的電腦或手機上。
 ---
 
+<section id="tools">
+  <div class="wrap">
+    <h2 class="sr-only">工具</h2>
+    <div class="tools">
+      {% for tool in site.data.tools %}
+      <a class="tool" href="{{ tool.url }}">
+        <img class="logo" src="{{ site.baseurl }}/assets/img/logos/{{ tool.logo }}" alt="{{ tool.name }}" width="56" height="56">
+        <h2>{{ tool.name }}：{{ tool.zh }}</h2>
+        <p>{{ tool.desc }}</p>
+        <span class="go">開啟</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
 <section id="about">
   <div class="wrap">
     <h2>關於 Field-Box</h2>
@@ -21,12 +37,17 @@ desc: 座標轉換、無線電追蹤定位、照片點位標記，六個在瀏�
         <label>類型 Type
           <select name="type" id="contact-type">
             <option value="Bug report">Bug report（回報問題）</option>
-            <option value="Wish for a feature">Wish for a feature（希望新增功能）</option>
+            <option value="Wish for a new feature or tools">Wish for a new feature or tools（希望增加的功能或工具）</option>
             <option value="Other">Other（其他）</option>
           </select>
         </label>
-        <label>工具 Tool（選填）
-          <input type="text" name="tool" placeholder="例如 Triangulation">
+        <label id="contact-tool-wrap">工具 Tool
+          <select name="tool" id="contact-tool">
+            {% for tool in site.data.tools %}
+            <option value="{{ tool.name }}">{{ tool.name }}：{{ tool.zh }}</option>
+            {% endfor %}
+            <option value="Other">其他 Other</option>
+          </select>
         </label>
         <label>你的名字 Name（選填）
           <input type="text" name="name" autocomplete="name">
@@ -44,19 +65,22 @@ desc: 座標轉換、無線電追蹤定位、照片點位標記，六個在瀏�
     <script>
     (function(){
       var templates={
-        "Bug report":"發生什麼事：\n\n怎麼重現（步驟）：\n1. \n2. \n\n我預期應該：\n\n裝置與瀏覽器（例如 iPhone Safari）：",
-        "Wish for a feature":"我想解決的問題：\n\n我希望它可以：\n\n其他補充：",
+        "Bug report":"發生什麼事：\n\n我預期應該：\n\n裝置與瀏覽器（例如 iPhone Safari）：",
+        "Wish for a new feature or tools":"希望增加的功能或工具：",
         "Other":""
       };
       var type=document.getElementById("contact-type");
       var msg=document.getElementById("contact-message");
       var form=document.getElementById("contact-form");
       var status=form.querySelector(".contact-status");
+      var toolWrap=document.getElementById("contact-tool-wrap");
+      var toolSel=document.getElementById("contact-tool");
+      function syncTool(){var bug=type.value==="Bug report";toolWrap.style.display=bug?"":"none";toolSel.disabled=!bug;}
       var current=templates[type.value];
-      msg.value=current;
+      msg.value=current;syncTool();
       type.addEventListener("change",function(){
         if(msg.value===current||msg.value===""){msg.value=templates[type.value];}
-        current=templates[type.value];
+        current=templates[type.value];syncTool();
       });
       if(location.hash==="#contact"){document.getElementById("contact").open=true;}
       form.addEventListener("submit",function(e){
@@ -68,7 +92,7 @@ desc: 座標轉換、無線電追蹤定位、照片點位標記，六個在瀏�
         fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
           .then(function(r){return r.json();})
           .then(function(j){
-            if(j.success){form.reset();msg.value=templates[type.value];current=msg.value;status.textContent="謝謝，留言已送出。Thank you, your message has been sent.";}
+            if(j.success){form.reset();msg.value=templates[type.value];current=msg.value;syncTool();status.textContent="謝謝，留言已送出。Thank you, your message has been sent.";}
             else{status.textContent="送出失敗，請再試一次。Sending failed, please try again.";}
           })
           .catch(function(){status.textContent="送出失敗，請再試一次。Sending failed, please try again.";})
@@ -80,18 +104,3 @@ desc: 座標轉換、無線電追蹤定位、照片點位標記，六個在瀏�
   </div>
 </section>
 
-<section id="tools">
-  <div class="wrap">
-    <h2 class="sr-only">工具</h2>
-    <div class="tools">
-      {% for tool in site.data.tools %}
-      <a class="tool" href="{{ tool.url }}">
-        <img class="logo" src="{{ site.baseurl }}/assets/img/logos/{{ tool.logo }}" alt="{{ tool.name }}" width="56" height="56">
-        <h2>{{ tool.name }}：{{ tool.zh }}</h2>
-        <p>{{ tool.desc }}</p>
-        <span class="go">開啟</span>
-      </a>
-      {% endfor %}
-    </div>
-  </div>
-</section>
