@@ -277,3 +277,10 @@ footer a{color:var(--moss)}
 .contact-open-btn{display:inline-block;margin-top:4px;padding:10px 22px;border:1px solid var(--moss);border-radius:999px;
   background:var(--moss);color:#FFFFFF;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
 .contact-open-btn:hover{opacity:.88}
+
+/* ---------- contact drawer: centred close, bold submit ---------- */
+.contact-drawer .contact-close{display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;padding:0;background:#FFFFFF;color:var(--ink);
+  border:1px solid var(--rule);border-radius:999px;font-size:18px;line-height:1}
+.contact-drawer .contact-close:hover,.contact-drawer .contact-close:focus-visible{background:var(--hover)}
+.contact-drawer button[type=submit]{font-weight:700}
