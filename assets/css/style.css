@@ -259,3 +259,15 @@ footer a{color:var(--moss)}
 .contact button:disabled{opacity:.55;cursor:default}
 .contact-status{margin:12px 0 0;font-size:14px;color:var(--moss)}
 .contact-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* ---------- contact drawer (QGIS) ---------- */
+.contact-open{font:inherit;color:var(--moss);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.contact-scrim{position:fixed;inset:0;z-index:70;background:rgba(22,35,27,.38)}
+.contact-drawer{position:fixed;top:0;right:0;bottom:0;z-index:80;width:min(420px,92vw);max-width:none;margin:0;
+  background:#FFFFFF;border-left:1px solid var(--rule);box-shadow:-8px 0 28px rgba(22,35,27,.18);
+  padding:22px;overflow:auto;transform:translateX(105%);transition:transform .22s ease}
+.contact-drawer.open{transform:none}
+.contact-drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.contact-drawer-head strong{font-size:17px}
+.contact-close{width:32px;height:32px;border:1px solid var(--rule);border-radius:999px;background:#FFFFFF;font-size:18px;line-height:1;cursor:pointer;color:var(--ink)}
+.contact-drawer form{margin:0;border:0;padding:0}
