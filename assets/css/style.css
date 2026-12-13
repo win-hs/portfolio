@@ -239,3 +239,21 @@ footer a{color:var(--moss)}
   #about h2{font-size:19px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- contact form ---------- */
+.contact{margin-top:18px;max-width:40em}
+.contact summary{cursor:pointer;display:inline-block;padding:8px 24px;border:1px solid var(--moss);border-radius:999px;color:var(--moss);font-size:15px;list-style:none}
+.contact summary::-webkit-details-marker{display:none}
+.contact summary:hover,.contact summary:focus-visible{background:var(--moss);color:#FFFFFF}
+.contact form{margin-top:16px;background:#FFFFFF;border:1px solid var(--rule);padding:22px}
+.contact label{display:block;margin-bottom:14px;font-size:14px;color:var(--body)}
+.contact input[type=text],.contact input[type=email],.contact select,.contact textarea{
+  display:block;width:100%;margin-top:6px;padding:10px 12px;font:inherit;font-size:15px;
+  color:var(--ink);background:#FFFFFF;border:1px solid var(--rule);border-radius:8px}
+.contact input:focus,.contact select:focus,.contact textarea:focus{border-color:var(--moss);outline:none;box-shadow:0 0 0 3px rgba(62,92,72,.12)}
+.contact textarea{resize:vertical;line-height:1.65}
+.contact button{padding:9px 28px;font:inherit;font-size:15px;border:1px solid var(--moss);border-radius:999px;background:var(--moss);color:#FFFFFF;cursor:pointer}
+.contact button:hover,.contact button:focus-visible{background:var(--ink)}
+.contact button:disabled{opacity:.55;cursor:default}
+.contact-status{margin:12px 0 0;font-size:14px;color:var(--moss)}
+.contact-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

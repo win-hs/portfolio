@@ -10,7 +10,73 @@ desc: 座標轉換、無線電追蹤定位、照片點位標記，六個在瀏�
   <div class="wrap">
     <h2>關於 Field-Box</h2>
     <p>Field-Box是純網頁工具，免安裝與下載，所有資料只會留在自己的電腦或手機上。</p>
-    <p>使用上遇到Bug或其他問題可直接寄信給我：<a href="mailto:hs-win@muse.ai">hs-win@muse.ai</a></p>
+    <p>使用上遇到 Bug、想要新功能，或有其他想法，都可以直接留言給我。</p>
+    <details id="contact" class="contact">
+      <summary>聯絡我 Contact me</summary>
+      <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="434d6ded-0366-44be-afc2-58b1447932ad">
+        <input type="hidden" name="subject" value="[Field-Box] 新留言 New message">
+        <input type="hidden" name="from_name" value="Field-Box">
+        <input type="checkbox" name="botcheck" class="contact-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>類型 Type
+          <select name="type" id="contact-type">
+            <option value="Bug report">Bug report（回報問題）</option>
+            <option value="Wish for a feature">Wish for a feature（希望新增功能）</option>
+            <option value="Other">Other（其他）</option>
+          </select>
+        </label>
+        <label>工具 Tool（選填）
+          <input type="text" name="tool" placeholder="例如 Triangulation">
+        </label>
+        <label>你的名字 Name（選填）
+          <input type="text" name="name" autocomplete="name">
+        </label>
+        <label>回覆信箱 Email（想收到回覆再填）
+          <input type="email" name="email" autocomplete="email">
+        </label>
+        <label>留言 Message
+          <textarea name="message" id="contact-message" rows="9" required></textarea>
+        </label>
+        <button type="submit">送出 Send</button>
+        <p class="contact-status" role="status" aria-live="polite"></p>
+      </form>
+    </details>
+    <script>
+    (function(){
+      var templates={
+        "Bug report":"發生什麼事：\n\n怎麼重現（步驟）：\n1. \n2. \n\n我預期應該：\n\n裝置與瀏覽器（例如 iPhone Safari）：",
+        "Wish for a feature":"我想解決的問題：\n\n我希望它可以：\n\n其他補充：",
+        "Other":""
+      };
+      var type=document.getElementById("contact-type");
+      var msg=document.getElementById("contact-message");
+      var form=document.getElementById("contact-form");
+      var status=form.querySelector(".contact-status");
+      var current=templates[type.value];
+      msg.value=current;
+      type.addEventListener("change",function(){
+        if(msg.value===current||msg.value===""){msg.value=templates[type.value];}
+        current=templates[type.value];
+      });
+      if(location.hash==="#contact"){document.getElementById("contact").open=true;}
+      form.addEventListener("submit",function(e){
+        e.preventDefault();
+        var btn=form.querySelector("button[type=submit]");
+        btn.disabled=true;status.textContent="送出中… Sending…";
+        var data={};new FormData(form).forEach(function(v,k){data[k]=v;});
+        data.subject="[Field-Box] "+data.type;
+        fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
+          .then(function(r){return r.json();})
+          .then(function(j){
+            if(j.success){form.reset();msg.value=templates[type.value];current=msg.value;status.textContent="謝謝，留言已送出。Thank you, your message has been sent.";}
+            else{status.textContent="送出失敗，請再試一次。Sending failed, please try again.";}
+          })
+          .catch(function(){status.textContent="送出失敗，請再試一次。Sending failed, please try again.";})
+          .finally(function(){btn.disabled=false;});
+      });
+    })();
+    </script>
+
   </div>
 </section>
 
