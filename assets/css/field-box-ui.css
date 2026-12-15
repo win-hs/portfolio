@@ -167,8 +167,12 @@ select, textarea {
 }
 
 /* ── Small screens ────────────────────────────────────────────────── */
-@media (max-width: 900px) {
-  .visit-chip { display: none; }
+@media (max-width: 1024px) {
+  /* Actions wrap to a second row instead of squeezing the title
+     or hiding the visit count. */
+  .app-bar { flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; row-gap: 6px; }
+  .app-bar-brand { flex: 1 1 100%; }
+  .app-bar-actions { flex: 1 1 100%; justify-content: flex-end; flex-wrap: wrap; }
 }
 @media (max-width: 768px) {
   .app-bar { min-height: 56px; padding: 0 8px 0 12px; gap: 6px; }
