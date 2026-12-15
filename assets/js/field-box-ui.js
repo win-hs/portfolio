@@ -16,7 +16,7 @@
      <span data-i18n-zh="轉換" data-i18n-en="Convert">轉換</span>
      data-i18n-html-zh / -en   for text containing markup
      data-i18n-title-zh / -en, data-i18n-placeholder-zh / -en for attributes
-     <html data-fb-title-zh="…" data-fb-title-en="…"> for the page title
+     <html data-fb-title-zh="…" data-fb-title-en="…" data-fb-desc-zh="…" data-fb-desc-en="…">
    Dynamic strings: listen for the "fb:langchange" event (detail.lang),
    or read window.FieldBoxUI.lang / .theme. */
 (function () {
@@ -66,6 +66,9 @@
     document.documentElement.lang = lang === "zh" ? "zh-TW" : "en";
     var title = document.documentElement.getAttribute("data-fb-title-" + lang);
     if (title) document.title = title;
+    var desc = document.documentElement.getAttribute("data-fb-desc-" + lang);
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (desc && metaDesc) metaDesc.setAttribute("content", desc);
     document.querySelectorAll("[data-i18n-" + lang + "]").forEach(function (el) {
       el.textContent = el.getAttribute("data-i18n-" + lang);
     });
