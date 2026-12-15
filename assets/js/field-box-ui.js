@@ -4,7 +4,10 @@
    so one saved choice follows the visitor across every app.
 
    Page markup:
-     <button type="button" class="fb-icon-btn" data-fb-theme-toggle></button>
+     <span class="fb-theme" role="group" aria-label="Theme">
+       <button type="button" data-fb-theme="light"></button>
+       <button type="button" data-fb-theme="dark"></button>
+     </span>
      <span class="fb-lang">
        <button type="button" data-fb-lang="zh">中文</button>
        <button type="button" data-fb-lang="en">EN</button>
@@ -46,11 +49,14 @@
 
   function applyTheme() {
     document.documentElement.setAttribute("data-fb-theme", theme);
-    document.querySelectorAll("[data-fb-theme-toggle]").forEach(function (btn) {
-      btn.innerHTML = theme === "dark" ? SUN : MOON;
-      var label = theme === "dark"
-        ? (lang === "zh" ? "切換日間模式" : "Switch to light mode")
-        : (lang === "zh" ? "切換夜間模式" : "Switch to dark mode");
+    document.querySelectorAll("button[data-fb-theme]").forEach(function (btn) {
+      var value = btn.getAttribute("data-fb-theme");
+      btn.innerHTML = value === "dark" ? MOON : SUN;
+      btn.classList.toggle("on", value === theme);
+      btn.setAttribute("aria-pressed", value === theme ? "true" : "false");
+      var label = value === "dark"
+        ? (lang === "zh" ? "夜間模式" : "Dark mode")
+        : (lang === "zh" ? "日間模式" : "Light mode");
       btn.setAttribute("aria-label", label);
       btn.title = label;
     });
@@ -104,9 +110,9 @@
   };
 
   document.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll("[data-fb-theme-toggle]").forEach(function (btn) {
+    document.querySelectorAll("button[data-fb-theme]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        setTheme(theme === "dark" ? "light" : "dark");
+        setTheme(btn.getAttribute("data-fb-theme"));
       });
     });
     document.querySelectorAll("[data-fb-lang]").forEach(function (btn) {
