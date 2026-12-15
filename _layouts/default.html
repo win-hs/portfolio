@@ -1,6 +1,81 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant"{% if page.seo_title_en %} data-fb-title-zh="{{ page.seo_title }}" data-fb-title-en="{{ page.seo_title_en }}" data-fb-desc-zh="{{ page.desc }}" data-fb-desc-en="{{ page.desc_en }}"{% endif %}>
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.seo_title }}</title>
+<meta name="description" content="{{ page.desc }}">
+<link rel="canonical" href="{{ site.url }}{{ site.baseurl }}{{ page.url | uri_escape }}">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131314">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Field-Box 野外調查工具箱">
+<meta property="og:locale" content="zh_TW">
+{% if page.seo_title_en %}<meta property="og:locale:alternate" content="en_US">{% endif %}
+<meta property="og:title" content="{{ page.seo_title }}">
+<meta property="og:description" content="{{ page.desc }}">
+<meta property="og:url" content="{{ site.url }}{{ site.baseurl }}{{ page.url | uri_escape }}">
+<meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/img/og.png">
+<meta property="og:image:alt" content="Field-Box 野外調查工具箱">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page.seo_title }}">
+<meta name="twitter:description" content="{{ page.desc }}">
+<meta name="twitter:image" content="{{ site.url }}{{ site.baseurl }}/assets/img/og.png">
+{% if page.body_class == "page-home" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Field-Box 野外調查工具箱",
+  "alternateName": "Field-Box: Field Survey Toolbox",
+  "url": "{{ site.url }}{{ site.baseurl }}/field-box/",
+  "description": {{ page.desc | jsonify }},
+  "inLanguage": ["zh-TW", "en"],
+  "isAccessibleForFree": true,
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Field-Box 野外調查工具箱",
+    "url": "{{ site.url }}{{ site.baseurl }}/field-box/"
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": {{ site.data.tools.size }},
+    "itemListElement": [
+      {% for tool in site.data.tools %}
+      {
+        "@type": "ListItem",
+        "position": {{ forloop.index }},
+        "name": {{ tool.name | append: "：" | append: tool.zh | jsonify }},
+        "url": "{{ site.url }}{{ tool.url }}"
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  }
+}
+</script>
+{% else %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Field-Box 野外調查工具箱",
+  "url": "{{ site.url }}{{ site.baseurl }}/field-box/",
+  "description": {{ page.desc | jsonify }},
+  "inLanguage": "zh-Hant"
+}
+</script>
+{% endif %}
+<link rel="icon" href="{{ site.baseurl }}/assets/img/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="{{ site.baseurl }}/assets/img/apple-touch-icon.png">
+<!-- Field-Box shared UI: theme (sun|moon pill) + 中文/EN, remembered across all tools.
+     Bump ?v= whenever the shared assets change, or GitHub Pages/browser caches serve stale files. -->
+<script src="https://win-hs.github.io/portfolio/assets/js/field-box-ui.js?v=2"></script>
+<link rel="stylesheet" href="https://win-hs.github.io/portfolio/assets/css/field-box-ui.css?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/style.css?v={{ site.time | date: "%s" }}">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-47N93VC0CC"></script>
 <script>
@@ -10,46 +85,31 @@
   gtag('config', 'G-47N93VC0CC');
 </script>
 <script>document.documentElement.className += ' js';</script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ page.seo_title }}</title>
-<meta name="description" content="{{ page.desc }}">
-<link rel="canonical" href="{{ site.url }}{{ site.baseurl }}{{ page.url | uri_escape }}">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="{{ site.title }}">
-<meta property="og:locale" content="zh_TW">
-<meta property="og:title" content="{{ page.seo_title }}">
-<meta property="og:description" content="{{ page.desc }}">
-<meta property="og:url" content="{{ site.url }}{{ site.baseurl }}{{ page.url | uri_escape }}">
-<meta property="og:image" content="{{ site.url }}{{ site.baseurl }}/assets/img/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Field-Box 野外調查工具箱",
-  "url": "{{ site.url }}{{ site.baseurl }}/field-box/",
-  "description": "{{ page.desc }}",
-  "inLanguage": "zh-Hant"
-}
-</script>
-<link rel="icon" href="{{ site.baseurl }}/assets/img/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="{{ site.baseurl }}/assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/style.css?v={{ site.time | date: "%s" }}">
 </head>
 <body class="{{ page.body_class }}">
+<noscript><p class="noscript-note">這個網站的部分功能（日夜模式、語言切換、聯絡表單）需要 JavaScript。Some features of this site (theme, language switch, contact form) require JavaScript.</p></noscript>
 
 <div class="topbar">
   <div class="wrap">
     {% if page.body_class == "page-course" %}
-    <a class="brand" href="{{ site.baseurl }}/qgis/"><img src="{{ site.baseurl }}/assets/img/logo-96.png" alt="" width="40" height="40"><span class="t"><span>屏科大野保所</span><span>QGIS課程平台</span></span></a>
+    <a class="brand" href="{{ site.baseurl }}/qgis/"><img src="{{ site.baseurl }}/assets/img/logo-96.png" alt="Field-Box 野外調查工具箱 logo" width="40" height="40"><span class="t"><span>屏科大野保所</span><span>QGIS課程平台</span></span></a>
     {% else %}
-    <a class="brand" href="{{ site.baseurl }}/field-box/"><img src="{{ site.baseurl }}/assets/img/logo-96.png" alt="" width="40" height="40"><span class="t">Field-Box</span></a>
+    <a class="brand" href="{{ site.baseurl }}/field-box/"><img src="{{ site.baseurl }}/assets/img/logo-96.png" alt="Field-Box 野外調查工具箱 logo" width="40" height="40"><span class="t">Field-Box</span></a>
     {% endif %}
     <nav class="topnav">
       <a href="{{ site.baseurl }}/field-box/">Field-Box</a>
-      <a href="{{ site.baseurl }}/qgis/">QGIS 課程</a>
+      <a href="{{ site.baseurl }}/qgis/" data-i18n-zh="QGIS 課程" data-i18n-en="QGIS Course">QGIS 課程</a>
     </nav>
+    <div class="fb-controls">
+      <span class="fb-theme" role="group" aria-label="Theme">
+        <button type="button" data-fb-theme="light" aria-label="日間模式"></button>
+        <button type="button" data-fb-theme="dark" aria-label="夜間模式"></button>
+      </span>
+      <span class="fb-lang" role="group" aria-label="Language">
+        <button type="button" data-fb-lang="zh">中文</button>
+        <button type="button" data-fb-lang="en">EN</button>
+      </span>
+    </div>
   </div>
 </div>
 
@@ -59,12 +119,12 @@
 <footer>
   <div class="wrap">
     {% if f.note %}
-    <p class="about-text">{{ f.note }}</p>
+    <p class="about-text">{% if f.note_zh %}<span data-i18n-zh="{{ f.note_zh }}" data-i18n-en="{{ f.note }}">{{ f.note_zh }}</span>{% else %}{{ f.note }}{% endif %}</p>
     {% else %}
     {% if f.title %}<strong>{{ f.title }}</strong>{% endif %}
     {% if f.text %}<p class="about-text">{{ f.text }}</p>{% endif %}
     <p class="about-contact">
-      使用上遇到 Bug 或其他問題：<button type="button" class="contact-open" id="contact-open">聯絡我</button>
+      <span data-i18n-zh="使用上遇到 Bug 或其他問題：" data-i18n-en="Found a bug or another problem? ">使用上遇到 Bug 或其他問題：</span><button type="button" class="contact-open" id="contact-open" data-i18n-zh="聯絡我" data-i18n-en="Contact me">聯絡我</button>
     </p>
     {% endif %}
   </div>
@@ -72,10 +132,10 @@
 
 {% if page.body_class == "page-course" or page.body_class == "page-home" %}
 <div class="contact-scrim" id="contact-scrim" hidden></div>
-<aside class="contact-drawer contact" id="contact-drawer" aria-label="聯絡我" aria-hidden="true">
+<aside class="contact-drawer contact" id="contact-drawer" aria-label="聯絡我" aria-hidden="true" inert>
   <div class="contact-drawer-head">
-    <strong>聯絡我 Contact me</strong>
-    <button type="button" class="contact-close" id="contact-close" aria-label="關閉">×</button>
+    <strong data-i18n-zh="聯絡我" data-i18n-en="Contact me">聯絡我</strong>
+    <button type="button" class="contact-close" id="contact-close" aria-label="關閉" data-i18n-title-zh="關閉" data-i18n-title-en="Close" title="關閉">×</button>
   </div>
   <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
     <input type="hidden" name="access_key" value="434d6ded-0366-44be-afc2-58b1447932ad">
@@ -88,32 +148,32 @@
     {% endif %}
     <input type="checkbox" name="botcheck" class="contact-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     {% if page.body_class == "page-home" %}
-    <label>類型 Type
+    <label><span data-i18n-zh="類型" data-i18n-en="Type">類型</span>
       <select name="type" id="contact-type">
-        <option value="Bug report">Bug report（回報問題）</option>
-        <option value="Wish for a new feature or tools">Wish for a new feature or tools（希望增加的功能或工具）</option>
-        <option value="Other">Other（其他）</option>
+        <option value="Bug report" data-i18n-zh="Bug report（回報問題）" data-i18n-en="Bug report">Bug report（回報問題）</option>
+        <option value="Wish for a new feature or tools" data-i18n-zh="Wish for a new feature or tools（希望增加的功能或工具）" data-i18n-en="Wish for a new feature or tools">Wish for a new feature or tools（希望增加的功能或工具）</option>
+        <option value="Other" data-i18n-zh="Other（其他）" data-i18n-en="Other">Other（其他）</option>
       </select>
     </label>
-    <label id="contact-tool-wrap">工具 Tool
+    <label id="contact-tool-wrap"><span data-i18n-zh="工具" data-i18n-en="Tool">工具</span>
       <select name="tool" id="contact-tool">
         {% for tool in site.data.tools %}
-        <option value="{{ tool.name }}">{{ tool.name }}：{{ tool.zh }}</option>
+        <option value="{{ tool.name }}" data-i18n-zh="{{ tool.name }}：{{ tool.zh }}" data-i18n-en="{{ tool.name }}: {{ tool.en }}">{{ tool.name }}：{{ tool.zh }}</option>
         {% endfor %}
-        <option value="Other">其他 Other</option>
+        <option value="Other" data-i18n-zh="其他 Other" data-i18n-en="Other">其他 Other</option>
       </select>
     </label>
     {% endif %}
-    <label>你的名字 Name（選填）
+    <label><span data-i18n-zh="你的名字（選填）" data-i18n-en="Your name (optional)">你的名字（選填）</span>
       <input type="text" name="name" autocomplete="name">
     </label>
-    <label>回覆信箱 Email（想收到回覆再填）
+    <label><span data-i18n-zh="回覆信箱（想收到回覆再填）" data-i18n-en="Email (only if you want a reply)">回覆信箱（想收到回覆再填）</span>
       <input type="email" name="email" autocomplete="email">
     </label>
-    <label>留言 Message
+    <label><span data-i18n-zh="留言" data-i18n-en="Message">留言</span>
       <textarea name="message" id="contact-message" rows="9" required></textarea>
     </label>
-    <button type="submit">送出 Send</button>
+    <button type="submit" data-i18n-zh="送出" data-i18n-en="Send">送出</button>
     <p class="contact-status" role="status" aria-live="polite"></p>
   </form>
 </aside>
@@ -127,8 +187,14 @@
   var status=form.querySelector(".contact-status");
   var type=document.getElementById("contact-type");
   var msg=document.getElementById("contact-message");
-  function open(){drawer.classList.add("open");drawer.setAttribute("aria-hidden","false");scrim.hidden=false;(type||msg).focus();}
-  function close(){drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true");scrim.hidden=true;if(lastOpener)lastOpener.focus();}
+  function t(zh,en){return (window.FieldBoxUI&&window.FieldBoxUI.lang==="en")?en:zh;}
+  function syncAria(){
+    drawer.setAttribute("aria-label",t("聯絡我","Contact me"));
+    closeBtn.setAttribute("aria-label",t("關閉","Close"));
+  }
+  document.addEventListener("fb:langchange",syncAria);syncAria();
+  function open(){drawer.removeAttribute("inert");drawer.classList.add("open");drawer.setAttribute("aria-hidden","false");scrim.hidden=false;(type||msg).focus();}
+  function close(){drawer.classList.remove("open");drawer.setAttribute("inert","");drawer.setAttribute("aria-hidden","true");scrim.hidden=true;if(lastOpener)lastOpener.focus();}
   openBtns.forEach(function(b){b.addEventListener("click",function(){lastOpener=b;open();});});
   closeBtn.addEventListener("click",close);
   scrim.addEventListener("click",close);
@@ -138,32 +204,36 @@
   var current="";
   if(type){
     var templates={
-      "Bug report":"發生什麼事：\n\n我預期應該：\n\n裝置與瀏覽器（例如 iPhone Safari）：",
-      "Wish for a new feature or tools":"希望增加的功能或工具：",
-      "Other":""
+      "Bug report":{zh:"發生什麼事：\n\n我預期應該：\n\n裝置與瀏覽器（例如 iPhone Safari）：",en:"What happened:\n\nWhat I expected:\n\nDevice and browser (e.g. iPhone Safari):"},
+      "Wish for a new feature or tools":{zh:"希望增加的功能或工具：",en:"Feature or tool I would like:"},
+      "Other":{zh:"",en:""}
     };
     var toolWrap=document.getElementById("contact-tool-wrap");
     var toolSel=document.getElementById("contact-tool");
     syncTool=function(){var bug=type.value==="Bug report";toolWrap.style.display=bug?"":"none";toolSel.disabled=!bug;};
-    current=templates[type.value];msg.value=current;syncTool();
+    current=t(templates[type.value].zh,templates[type.value].en);msg.value=current;syncTool();
     type.addEventListener("change",function(){
-      if(msg.value===current||msg.value===""){msg.value=templates[type.value];}
-      current=templates[type.value];syncTool();
+      if(msg.value===current||msg.value===""){msg.value=t(templates[type.value].zh,templates[type.value].en);}
+      current=t(templates[type.value].zh,templates[type.value].en);syncTool();
+    });
+    document.addEventListener("fb:langchange",function(){
+      if(msg.value===current||msg.value===""){msg.value=t(templates[type.value].zh,templates[type.value].en);}
+      current=t(templates[type.value].zh,templates[type.value].en);
     });
   }
   form.addEventListener("submit",function(e){
     e.preventDefault();
     var btn=form.querySelector("button[type=submit]");
-    btn.disabled=true;status.textContent="送出中… Sending…";
+    btn.disabled=true;status.textContent=t("送出中…","Sending…");
     var data={};new FormData(form).forEach(function(v,k){data[k]=v;});
     if(data.type){data.subject="[Field-Box] "+data.type;}
     fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
       .then(function(r){return r.json();})
       .then(function(j){
-        if(j.success){form.reset();if(type){msg.value=current;}syncTool();status.textContent="謝謝，留言已送出。Thank you, your message has been sent.";}
-        else{status.textContent="送出失敗，請再試一次。Sending failed, please try again.";}
+        if(j.success){form.reset();if(type){msg.value=current;}syncTool();status.textContent=t("謝謝，留言已送出。","Thank you, your message has been sent.");}
+        else{status.textContent=t("送出失敗，請再試一次。","Sending failed, please try again.");}
       })
-      .catch(function(){status.textContent="送出失敗，請再試一次。Sending failed, please try again.";})
+      .catch(function(){status.textContent=t("送出失敗，請再試一次。","Sending failed, please try again.");})
       .finally(function(){btn.disabled=false;});
   });
 })();

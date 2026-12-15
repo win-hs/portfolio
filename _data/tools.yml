@@ -1,35 +1,47 @@
 - logo: gotime.png
   name: GoTime
   zh: 開工吉時
+  en: Fieldwork Timing
   desc: 整合天氣預測功能，查詢適合開工的日期與時間。
+  desc_en: Weather forecasts to help you pick a good date and time to head out and start work.
   url: /gotime
 
 - logo: coord-converter.png
   name: Coord-Converter
   zh: 座標批次轉換
-  desc: TWD97 二度分帶與 WGS84 經緯度座標批次轉換。
+  en: Batch Coordinate Conversion
+  desc: TWD67 / TWD97 二度分帶與 WGS84 經緯度座標批次轉換。
+  desc_en: Batch-convert between TWD67 / TWD97 TM2 and WGS84 lat/lon coordinates.
   url: /coordinate-converter/
 
 - logo: triangulation.png
   name: Triangulation
   zh: 三角定位
+  en: Triangulation
   desc: 輸入接收點位與方位角，推算追蹤個體的所在位置。
+  desc_en: Enter receiver points and bearings to estimate where a tracked animal is.
   url: /triangulation/
 
 - logo: batch-triangulation.png
   name: BatchTriangulation
   zh: 批次三角定位
+  en: Batch Triangulation
   desc: 匯入接收點位與方位角的csv檔案，推算出所有位置。
+  desc_en: Import receiver points and bearings from a CSV file to estimate all locations at once.
   url: /batch-triangulation/
 
 - logo: mappin.png
   name: Mappin
   zh: 照片地圖標記
+  en: Photo Map Pins
   desc: 讀取照片內的 GPS 資訊，把拍攝地點標到地圖上。
+  desc_en: Read GPS data from photos and plot where they were taken on a map.
   url: /mappin/
 
 - logo: marked-it.png
   name: Marked-it!
   zh: 照片影片標記
+  en: Photo and Video Annotation
   desc: 幫自動相機照片和影片加上時間、文字、箭頭、馬賽克和自己的 Logo。
+  desc_en: Add timestamps, text, arrows, mosaics and your own logo to camera-trap photos and videos.
   url: /marked-it/
