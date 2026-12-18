@@ -140,7 +140,7 @@ section{padding:78px 0}
 .row{display:flex;align-items:center;gap:14px;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .panel-head + .row,#search-results .row:first-child{border-top:0}
 .row:hover,.row:focus-visible{background:var(--accent-container)}
-.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--course-blue);color:#fff;
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:transparent;border:1.5px solid var(--course-blue);color:var(--course-blue-ink);
   font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;line-height:1}
 .num.plain{background:var(--surface-2);color:var(--moss)}
 .num.plain svg{width:14px;height:14px}
