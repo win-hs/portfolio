@@ -1,9 +1,9 @@
 /* ---------- design tokens ----------
    Surfaces/text come from the shared Field-Box UI variables
-   (--bg --card --surface-2 --ink --muted --line --accent ...),
-   so day/night works here and on the QGIS pages. Local names below
-   are aliases kept for the existing rules; --tape and the dark-green
-   course pills are intentional brand colours in both themes. */
+   (--bg --card --surface-2 --ink --muted --line --accent ...).
+   Local names below are aliases kept for the existing rules;
+   --tape is an intentional brand colour, and the course pills
+   use the shared blue accent. */
 :root{
   --panel:var(--surface-2);
   --body:var(--muted);
@@ -35,13 +35,12 @@ a{color:inherit}
 /* ---------- nav ---------- */
 :root{--tb:92px}
 .topbar{position:sticky;top:0;z-index:10;padding:14px 20px;pointer-events:none}
-.topbar .wrap{pointer-events:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;min-height:64px;padding:10px 30px;background:var(--card);border-radius:999px;box-shadow:0 4px 20px rgba(22,35,27,.13)}
+.topbar .wrap{pointer-events:auto;display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:8px 20px;width:fit-content;max-width:100%;margin:0;min-height:64px;padding:10px 30px;background:var(--card);border-radius:999px;box-shadow:0 4px 20px rgba(22,35,27,.13)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-size:18px;font-weight:700;letter-spacing:.02em;line-height:1.25;white-space:nowrap}
 .brand img{display:block;width:40px;height:40px;flex:none}
 .topnav{display:flex;gap:26px;flex:none}
 .topnav a{text-decoration:none;color:var(--ink);font-size:18px;font-weight:700;letter-spacing:.02em;padding-bottom:2px;border-bottom:2px solid transparent}
 .topnav a:hover,.topnav a:focus-visible{border-bottom-color:var(--tape)}
-.fb-controls{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
 .noscript-note{max-width:1040px;margin:0 auto;padding:12px 28px;color:var(--muted)}
 
 /* ---------- section frame ---------- */
@@ -90,9 +89,9 @@ section{padding:78px 0}
 .cnt{font-size:11.5px;font-weight:700;min-width:26px;text-align:center;padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--muted);line-height:1.6}
 .chev{width:14px;height:14px;flex:none;color:var(--muted);transition:transform .15s}
 .unit.open .chev{transform:rotate(90deg)}
-.side-item.on{background:#1E2B22;color:#fff}
-.side-item.on .ic,.side-item.on .chev{color:#CFE68A}
-.side-item.on .cnt{background:#CFE68A;color:#1E2B22}
+.side-item.on{background:var(--accent);color:#fff}
+.side-item.on .ic,.side-item.on .chev{color:#fff}
+.side-item.on .cnt{background:#fff;color:var(--accent)}
 .sub{display:none;list-style:none;margin:4px 0 8px 19px;padding:0 0 0 12px;border-left:1px solid var(--rule)}
 .unit.open .sub{display:block}
 .sub a{display:flex;gap:9px;align-items:flex-start;padding:6px 8px;border-radius:8px;font-size:13.5px;line-height:1.45;color:var(--body);text-decoration:none}
@@ -101,9 +100,9 @@ section{padding:78px 0}
 .dot{flex:none;width:19px;height:19px;border-radius:50%;border:1.5px solid var(--line);color:var(--muted);font-size:10.5px;font-weight:700;line-height:16px;text-align:center}
 .dot.plain{border:0;width:auto}
 .dot.plain::before{content:"";display:block;width:5px;height:5px;border-radius:50%;background:var(--line);margin:7px 4px 0}
-.sub a.cur .dot{background:#1E2B22;border-color:#1E2B22;color:#CFE68A}
+.sub a.cur .dot{background:var(--accent);border-color:var(--accent);color:#fff}
 .sub a.cur .dot.plain{background:none}
-.sub a.cur .dot.plain::before{background:#1E2B22}
+.sub a.cur .dot.plain::before{background:var(--accent)}
 
 /* ---------- course: heading + search ---------- */
 .main-top{display:flex;align-items:flex-start;gap:20px;margin-bottom:16px}
@@ -139,7 +138,7 @@ section{padding:78px 0}
 .row{display:flex;align-items:center;gap:14px;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .panel-head + .row,#search-results .row:first-child{border-top:0}
 .row:hover,.row:focus-visible{background:var(--accent-container)}
-.num{flex:none;width:28px;height:28px;border-radius:50%;background:#1E2B22;color:#CFE68A;
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;
   font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;line-height:1}
 .num.plain{background:var(--surface-2);color:var(--moss)}
 .num.plain svg{width:14px;height:14px}
@@ -221,8 +220,8 @@ footer a{color:var(--moss)}
   .js .scrim{display:block;position:fixed;inset:0;z-index:59;background:rgba(22,35,27,.38);opacity:0;pointer-events:none;transition:opacity .2s}
   .js .nav-open .scrim{opacity:1;pointer-events:auto}
   .js .mbar{display:flex;align-items:center;gap:10px;position:sticky;top:var(--tb);z-index:9;background:var(--bg);padding:10px 14px;border-bottom:1px solid var(--rule)}
-  .mbar-btn{display:flex;align-items:center;gap:6px;background:#1E2B22;color:#fff;border:0;border-radius:999px;padding:6px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
-  .mbar-btn svg{width:16px;height:16px;color:#CFE68A}
+  .mbar-btn{display:flex;align-items:center;gap:6px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:6px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+  .mbar-btn svg{width:16px;height:16px;color:#fff}
   .mbar-where{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .main-top{flex-direction:column;gap:12px}
   .main-top h1{font-size:21px}

@@ -7,8 +7,7 @@
 <meta name="description" content="{{ page.desc }}">
 <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}{{ page.url | uri_escape }}">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131314">
+<meta name="theme-color" content="#f8f9fa">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Field-Box 野外調查工具箱">
 <meta property="og:locale" content="zh_TW">
@@ -68,9 +67,9 @@
 {% endif %}
 <link rel="icon" href="{{ site.baseurl }}/assets/img/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="{{ site.baseurl }}/assets/img/apple-touch-icon.png">
-<!-- Field-Box shared UI: theme (sun|moon pill) + 中文/EN, remembered across all tools.
+<!-- Field-Box shared UI styles. The Field-Box/QGIS main pages are fixed
+     light + Chinese, so the theme/language script and buttons are not loaded here.
      Bump ?v= whenever the shared assets change, or GitHub Pages/browser caches serve stale files. -->
-<script src="https://win-hs.github.io/portfolio/assets/js/field-box-ui.js?v=2"></script>
 <link rel="stylesheet" href="https://win-hs.github.io/portfolio/assets/css/field-box-ui.css?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,7 +86,7 @@
 <script>document.documentElement.className += ' js';</script>
 </head>
 <body class="{{ page.body_class }}">
-<noscript><p class="noscript-note">這個網站的部分功能（日夜模式、語言切換、聯絡表單）需要 JavaScript。Some features of this site (theme, language switch, contact form) require JavaScript.</p></noscript>
+<noscript><p class="noscript-note">這個網站的部分功能（聯絡表單）需要 JavaScript。</p></noscript>
 
 <div class="topbar">
   <div class="wrap">
@@ -100,16 +99,6 @@
       <a href="{{ site.baseurl }}/field-box/">Field-Box</a>
       <a href="{{ site.baseurl }}/qgis/" data-i18n-zh="QGIS 課程" data-i18n-en="QGIS Course">QGIS 課程</a>
     </nav>
-    <div class="fb-controls">
-      <span class="fb-theme" role="group" aria-label="Theme">
-        <button type="button" data-fb-theme="light" aria-label="日間模式"></button>
-        <button type="button" data-fb-theme="dark" aria-label="夜間模式"></button>
-      </span>
-      <span class="fb-lang" role="group" aria-label="Language">
-        <button type="button" data-fb-lang="zh">中文</button>
-        <button type="button" data-fb-lang="en">EN</button>
-      </span>
-    </div>
   </div>
 </div>
 
