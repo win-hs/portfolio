@@ -40,7 +40,7 @@ a{color:inherit}
 .topbar .wrap{pointer-events:auto;display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:8px 20px;min-height:64px;padding:10px 30px;background:var(--card);border-radius:999px;box-shadow:0 4px 20px rgba(22,35,27,.13)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-size:18px;font-weight:700;letter-spacing:.02em;line-height:1.25;white-space:nowrap}
 .brand img{display:block;width:40px;height:40px;flex:none}
-.topnav{display:flex;gap:26px;flex:none}
+.topnav{display:flex;gap:26px;flex:none;margin-left:auto}
 .topnav a{text-decoration:none;color:var(--ink);font-size:18px;font-weight:700;letter-spacing:.02em;padding-bottom:2px;border-bottom:2px solid transparent}
 .topnav a:hover,.topnav a:focus-visible{border-bottom-color:var(--tape)}
 .noscript-note{max-width:1040px;margin:0 auto;padding:12px 28px;color:var(--muted)}
@@ -242,7 +242,7 @@ footer a{color:var(--moss)}
   .brand{font-size:14px;gap:8px}
   .brand .t span{display:block}
   .brand img{width:34px;height:34px}
-  .topnav{gap:14px}
+  .topnav{gap:14px;margin-left:0}
   .topnav a{font-size:14px;white-space:nowrap}
   #tools{padding:32px 0 0}
   #about{padding:40px 0 56px}
